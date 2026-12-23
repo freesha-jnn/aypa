@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Message For You !!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffe0ef;
+      font-family: 'Courier Prime', monospace;
+      padding: 2rem 1rem;
+    }
+
+    /* subtle dot pattern background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#f9a8d4 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .win-wrap {
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* drop shadow layer */
+    .win-wrap::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 10px; right: -10px; bottom: -10px;
+      border: 1.5px solid #e0006e;
+      background: #f9a8d4;
+      z-index: 0;
+    }
+
+    .titlebar {
+      background: #e0006e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      position: relative;
+      z-index: 1;
+      user-select: none;
+    }
+
+    .titlebar-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff0f7;
+      letter-spacing: 1px;
+    }
+
+    .titlebar-btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    .tb-btn {
+      width: 22px; height: 22px;
+      border: 2px solid #fff0f7;
+      background: transparent;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff0f7;
+      line-height: 1;
+      transition: background .1s, color .1s;
+    }
+    .tb-btn:hover { background: #fff0f7; color: #e0006e; }
+
+    .win {
+      background: #ffc8e0;
+      border: 3px solid #e0006e;
+      border-top: none;
+      padding: 2.8rem 2.2rem 2.2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn .35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #99004a;
+      border: 1.5px solid #e0006e;
+      padding: 2px 14px;
+      margin-bottom: 1.2rem;
+      background: #fff0f7;
+    }
+
+    .card-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #cc005e;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .card-body {
+      font-size: 15px;
+      color: #7a0040;
+      line-height: 1.9;
+      margin-bottom: 1.8rem;
+    }
+
+    .big-q {
+      font-size: 23px;
+      font-weight: 700;
+      color: #cc005e;
+      margin-bottom: 1.6rem;
+      line-height: 1.4;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Courier Prime', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 2px solid #e0006e;
+      padding: 10px 32px;
+      transition: background .12s, color .12s, transform .08s;
+      background: #fff0f7;
+      color: #cc005e;
+      border-radius: 0;
+    }
+    .btn:hover { background: #e0006e; color: #fff0f7; }
+    .btn:active { transform: scale(0.97); }
+
+    .btn.yes { background: #e0006e; color: #fff0f7; }
+    .btn.yes:hover { background: #99004a; border-color: #99004a; }
+
+    .prog {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+      margin-bottom: 1.6rem;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      border: 2px solid #e0006e;
+      background: transparent;
+      transition: background .2s;
+    }
+    .dot.active { background: #e0006e; }
+
+    .hearts { font-size: 22px; margin-bottom: .7rem; color: #e0006e; }
+
+    .note {
+      font-size: 12px;
+      color: #99004a;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* closed state */
+    .closed {
+      background: #ffc8e0;
+      border: 3px solid #e0006e;
+      border-top: none;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn .3s ease;
+    }
+    .closed-title { font-size: 20px; font-weight: 700; color: #cc005e; margin-bottom: .6rem; }
+    .closed-sub { font-size: 13px; color: #99004a; font-style: italic; }
+    .reopen {
+      margin-top: 1.2rem;
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border: 2px solid #e0006e;
+      padding: 8px 24px;
+      background: #fff0f7;
+      color: #cc005e;
+      transition: background .12s, color .12s;
+    }
+    .reopen:hover { background: #e0006e; color: #fff0f7; }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #ffc8e0; }
+    ::-webkit-scrollbar-thumb { background: #e0006e; }
+  </style>
+</head>
+<body>
+
+<div class="win-wrap">
+  <div class="titlebar">
+    <span class="titlebar-label">♥ a message for you</span>
+    <div class="titlebar-btns">
+      <div class="tb-btn" onclick="minimize()" title="Minimize">_</div>
+      <div class="tb-btn" onclick="maximize()" title="Maximize">□</div>
+      <div class="tb-btn" onclick="closeWin()" title="Close">✕</div>
+    </div>
+  </div>
+  <div id="card"></div>
+</div>
+
+<script>
+  const cards = [
+    {
+      tag: 'A message for you',
+      title: 'Darling !!',
+      body: `There's something I've been meaning to say for a while now.\n\nI've written this a hundred times in my head, and deleted it a hundred more.\n\nBut here it is, finally (totoo 'yan).`,
+      btn: 'Next →'
+    },
+    {
+      tag: 'The truth is',
+      title: 'You make me fall harder without even trying.',
+      body: `The way you laugh. The way you talk about things you love.\nThe way you show your kaberatan.\nThe way you probably don't even know how lovely you are.\n\nI notice all of it. Every single time.`,
+      btn: 'Next →'
+    },
+    {
+      tag: 'And so...',
+      title: 'I had to tell you.',
+      body: `Life is short and I'm done waiting for the right moment.\n\nSo here I am — being brave, telling you everything.`,
+      btn: 'Kinakabahan na \'yan →'
+    }
+  ];
+
+  const noPhrases = [
+    'Sure na yan?',
+    'Weehhh?',
+    'Ahh, sure na?',
+    'Tibay mo naman',
+    'Pleaasseee?',
+    'Masira career?',
+    'You sure you don\'t mean yes?',
+    
+  ];
+
+  let step = 0;
+  let noCount = 0;
+  let minimized = false;
+  let closed = false;
+
+  function render() {
+    const el = document.getElementById('card');
+
+    if (closed) {
+      el.innerHTML = `
+        <div class="closed">
+          <div class="hearts">♥</div>
+          <div class="closed-title">You closed it.</div>
+          <div class="closed-sub">But the feeling is still here.</div>
+          <button class="reopen" onclick="reopenWin()">Open again →</button>
+        </div>`;
+      return;
+    }
+
+    if (minimized) {
+      el.innerHTML = '';
+      return;
+    }
+
+    if (step < 3) {
+      const c = cards[step];
+      const dots = [0,1,2].map(i => `<div class="dot${i <= step ? ' active' : ''}"></div>`).join('');
+      el.innerHTML = `
+        <div class="win">
+          <div class="prog">${dots}</div>
+          <div class="tag">${c.tag}</div>
+          <div class="card-title">${c.title}</div>
+          <div class="card-body">${c.body.replace(/\n/g, '<br>')}</div>
+          <div class="btn-row"><button class="btn" onclick="next()">${c.btn}</button></div>
+        </div>`;
+    } else if (step === 3) {
+      const q = noCount === 0 ? '<br>Razin Aifah Tumang Capili<br><br>Will you give me a chance to court you?' : noPhrases[Math.min(noCount - 1, noPhrases.length - 1)];
+      el.innerHTML = `
+        <div class="win">
+          <div class="hearts">♥ ♥ ♥</div>
+          <div class="tag">The big question</div>
+          <div class="big-q">${q}</div>
+          <div class="btn-row">
+            <button class="btn yes" onclick="sayYes()">Yes </button>
+            <button class="btn" onclick="sayNo()">No</button>
+          </div>
+          ${noCount > 0 ? `<p class="note">You've said no ${noCount} time${noCount > 1 ? 's' : ''} now </p>` : ''}
+        </div>`;
+    } else if (step === 4) {
+      el.innerHTML = `
+        <div class="win">
+          <div class="hearts">♥ ♥ ♥</div>
+          <div class="tag">baliw baliiww</div>
+          <div class="card-title">THANK YOU !!</div>
+          <div class="card-body">Wala nang bawian 'yan, boi.<br>Kiss na lang kita.<br>Balik na lang kita kay mom kung babawiin mo. </div>
+        </div>`;
+    }
+  }
+
+  function next() { step++; render(); }
+  function sayYes() { step = 4; render(); }
+  function sayNo() { noCount++; render(); }
+
+  function minimize() {
+    minimized = !minimized;
+    render();
+  }
+
+  function maximize() {
+    
+  }
+
+  function closeWin() {
+    closed = true;
+    render();
+  }
+
+  function reopenWin() {
+    closed = false;
+    minimized = false;
+    render();
+  }
+
+  render();
+</script>
+</body>
+</html>
